@@ -1,0 +1,238 @@
+REPLIT AI PROJECT BUILD PROMPT
+
+Title: B.C GroupFund
+Description: A group contribution and profit-sharing app — “Together We Grow”
+
+📜 PROJECT OVERVIEW
+
+Build a React + Node.js (Express) all-in-one app called B.C GroupFund.
+
+It should allow a small group (5–10 members) to:
+
+Contribute money (daily/weekly/monthly)
+
+Manage member roles and approvals
+
+Track profit distribution (30% shared by contribution %, 70% reinvested)
+
+Store group files (constitution, minutes, etc.)
+
+Handle both online (Firebase sync) and offline (SQLite) data
+
+Connect with B.C POS for profit import
+
+Include M-Pesa STK Push UI for payments (backend-ready)
+
+⚙️ TECH SETUP
+
+Environment:
+
+React frontend (Vite or CRA)
+
+Express backend (in same folder — shared package.json)
+
+SQLite for local data
+
+Firebase optional for sync
+
+Tailwind CSS for styling
+
+M-Pesa STK push integration placeholder (ready for backend endpoint)
+
+Commands:
+
+npm install
+npm start
+
+
+App should run both frontend + backend together using concurrently or a proxy setup.
+
+🧠 APP LOGIC + ROLE STRUCTURE
+Roles:
+
+Developer
+
+Default: blackcelestial254@gmail.com / Nathan@0792533282
+
+Cannot be deleted
+
+Only one allowed
+
+Creates Chairperson account
+
+Can reset any password
+
+Can edit Terms & Conditions (others read-only)
+
+Chairperson (Admin)
+
+Approves transactions, members, and changes
+
+Can rename the app (default: “B.C GroupFund”)
+
+Provides Group Email used for storing group docs (Google Drive/Firebase)
+
+Has all top-level permissions
+
+Secretary
+
+Uploads meeting minutes (PDF)
+
+Edits constitution
+
+Tracks which members have agreed/disagreed to new constitution
+
+Reverts to old version after 7 days if not all members agree
+
+Collects member data (ID, signature, passport, etc.)
+
+Data stored in group’s Gmail/Firebase
+
+Treasurer
+
+Handles financial records and payments
+
+Tracks contributions and profit payouts
+
+Manages cash, bank, and M-Pesa transactions
+
+Member
+
+Contributes money (manual or STK Push)
+
+Can view their contributions, profit share, and constitution
+
+Cannot approve or edit
+
+💰 CONTRIBUTION SYSTEM
+
+Each member sets their own contribution frequency (daily, weekly, or monthly).
+
+Contributions can be made offline (stored locally) or online (synced).
+
+When online, members can make direct M-Pesa payments from within the app.
+
+Treasurer + Chairperson must approve all transactions.
+
+💸 PROFIT DISTRIBUTION
+
+Automatically calculate:
+
+member_share = (member_total_contribution / total_contribution) * 100
+
+
+Distribute 30% of profit according to member_share %.
+
+70% retained for business operations (auto-tracked via B.C POS).
+
+Show detailed profit history on dashboard.
+
+🧾 CONSTITUTION + GOVERNANCE
+
+Constitution file accessible to all (read-only).
+
+Only Secretary can edit.
+
+When updated, all members must Agree/Disagree.
+
+Track who has reviewed it.
+
+If not all agree within 7 days → revert to old version automatically.
+
+📂 DATA STORAGE
+
+Local: SQLite (for offline mode).
+
+Online: Firebase sync or REST API endpoint.
+
+Group Docs: Uploaded to Group Gmail/Firebase storage.
+
+POS Sync: API connection to B.C POS for real-time profit updates.
+
+🔐 SECURITY + ACCESS
+
+Email/password login (no “create account” screen).
+
+Only Developer can create Chairperson account.
+
+Chairperson + Secretary can add members (Chairperson must approve).
+
+Role-based dashboard and permissions.
+
+🖥️ DASHBOARD REQUIREMENTS
+
+Include cards and graphs for:
+
+Total Group Contribution
+
+Profit Summary (total + distributed)
+
+Member List (with roles, shares, and approvals)
+
+Pending Approvals (for Chairperson)
+
+Quick Actions (Upload Minutes, Edit Constitution, View Profit Logs)
+
+📱 DESIGN DETAILS
+
+Use Tailwind for styling with a soft, clean aesthetic:
+
+Rounded cards (rounded-2xl)
+
+Muted pastel background
+
+Navbar with user role + name
+
+Animated transitions with Framer Motion (optional)
+
+Default logo text: B.C GroupFund
+
+Tagline: Together We Grow
+
+🔧 FILE STRUCTURE EXAMPLE
+/project-root
+  /backend
+    server.js
+    database.js
+    routes/
+      auth.js
+      contributions.js
+      profit.js
+  /frontend
+    /src
+      components/
+      pages/
+        Login.jsx
+        Dashboard.jsx
+        Members.jsx
+        Constitution.jsx
+        Payments.jsx
+      App.jsx
+    tailwind.config.js
+  package.json
+  README.md
+
+🧩 STARTUP INSTRUCTIONS
+
+Replit will install dependencies automatically.
+
+Run npm start → starts backend + frontend together.
+
+The app opens in a new browser tab.
+
+📊 DEFAULT ACCOUNTS (Preload in SQLite)
+Role	Email	Password	Description
+Developer	blackcelestial254@gmail.com
+	Nathan@0792533282	Full control, setup only
+Chairperson	group@gmail.com
+	123456	Approves members & transactions
+Secretary	secretary@group.com
+	123456	Edits constitution, uploads docs
+Treasurer	treasurer@group.com
+	123456	Handles transactions
+Member	member@group.com
+	123456	Regular contributor
+
+Final instruction to Replit AI:
+
+Build this app exactly as described above. Use one package.json for both frontend and backend. Include simple Express routes for login, contribution, profit distribution, and constitution. Add local SQLite storage and a ready hook for M-Pesa STK push API.
